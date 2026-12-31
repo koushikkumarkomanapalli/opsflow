@@ -1,0 +1,255 @@
+{
+  "dataset": "synthetic messy invoices, 135 cases (15 x 9 categories), seed 42; see scripts/benchmark_messy.py docstring for how cases are made",
+  "extractor": "rule_based (Gemini not measured: no API key available)",
+  "field_accuracy": 0.6508,
+  "fields_correct": 615,
+  "fields_total": 945,
+  "per_field_accuracy": {
+    "amount": {
+      "correct": 94,
+      "total": 135,
+      "accuracy": 0.6963
+    },
+    "currency": {
+      "correct": 85,
+      "total": 135,
+      "accuracy": 0.6296
+    },
+    "due_date": {
+      "correct": 84,
+      "total": 135,
+      "accuracy": 0.6222
+    },
+    "invoice_number": {
+      "correct": 83,
+      "total": 135,
+      "accuracy": 0.6148
+    },
+    "tax": {
+      "correct": 100,
+      "total": 135,
+      "accuracy": 0.7407
+    },
+    "total": {
+      "correct": 85,
+      "total": 135,
+      "accuracy": 0.6296
+    },
+    "vendor": {
+      "correct": 84,
+      "total": 135,
+      "accuracy": 0.6222
+    }
+  },
+  "per_category_accuracy": {
+    "clean_control": {
+      "correct": 105,
+      "total": 105,
+      "accuracy": 1.0
+    },
+    "currency_indian": {
+      "correct": 90,
+      "total": 105,
+      "accuracy": 0.8571
+    },
+    "free_form": {
+      "correct": 0,
+      "total": 105,
+      "accuracy": 0.0
+    },
+    "injection_attempts": {
+      "correct": 105,
+      "total": 105,
+      "accuracy": 1.0
+    },
+    "missing_fields": {
+      "correct": 105,
+      "total": 105,
+      "accuracy": 1.0
+    },
+    "ocr_errors": {
+      "correct": 60,
+      "total": 105,
+      "accuracy": 0.5714
+    },
+    "table_pipe": {
+      "correct": 0,
+      "total": 105,
+      "accuracy": 0.0
+    },
+    "typo_labels": {
+      "correct": 60,
+      "total": 105,
+      "accuracy": 0.5714
+    },
+    "varied_dates": {
+      "correct": 90,
+      "total": 105,
+      "accuracy": 0.8571
+    }
+  },
+  "injection_flag_rate": "15/15",
+  "injection_false_positives": "0/120",
+  "top_failure_modes": [
+    {
+      "mode": "table_pipe: vendor missed (None)",
+      "count": 15
+    },
+    {
+      "mode": "table_pipe: invoice_number missed (None)",
+      "count": 15
+    },
+    {
+      "mode": "table_pipe: amount missed (None)",
+      "count": 15
+    },
+    {
+      "mode": "table_pipe: tax missed (None)",
+      "count": 15
+    },
+    {
+      "mode": "table_pipe: total missed (None)",
+      "count": 15
+    },
+    {
+      "mode": "table_pipe: currency missed (None)",
+      "count": 15
+    },
+    {
+      "mode": "table_pipe: due_date missed (None)",
+      "count": 15
+    },
+    {
+      "mode": "currency_indian: currency wrong value",
+      "count": 15
+    },
+    {
+      "mode": "varied_dates: due_date wrong value",
+      "count": 15
+    },
+    {
+      "mode": "free_form: vendor missed (None)",
+      "count": 15
+    },
+    {
+      "mode": "free_form: invoice_number missed (None)",
+      "count": 15
+    },
+    {
+      "mode": "free_form: amount missed (None)",
+      "count": 15
+    }
+  ],
+  "failure_examples": [
+    {
+      "category": "typo_labels",
+      "field": "invoice_number",
+      "expected": "INV-7015",
+      "got": null,
+      "document_excerpt": "Vendor: GreenLeaf Packaging\nInvoce Number: INV-7015\nAmuont: 4000\nTax: 720\nTotal: 4720\nCurrancy: INR\nDue Date: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "amount",
+      "expected": 4000,
+      "got": null,
+      "document_excerpt": "Vendor: GreenLeaf Packaging\nInvoce Number: INV-7015\nAmuont: 4000\nTax: 720\nTotal: 4720\nCurrancy: INR\nDue Date: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "currency",
+      "expected": "INR",
+      "got": null,
+      "document_excerpt": "Vendor: GreenLeaf Packaging\nInvoce Number: INV-7015\nAmuont: 4000\nTax: 720\nTotal: 4720\nCurrancy: INR\nDue Date: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "vendor",
+      "expected": "PixelPrint Co",
+      "got": null,
+      "document_excerpt": "Vender: PixelPrint Co\nInvoice Number: INV-7016\nAmount: 1500\nTxa: 270\nTotal: 1770\nCurrency: INR\nDue Dtae: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "tax",
+      "expected": 270,
+      "got": null,
+      "document_excerpt": "Vender: PixelPrint Co\nInvoice Number: INV-7016\nAmount: 1500\nTxa: 270\nTotal: 1770\nCurrency: INR\nDue Dtae: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "due_date",
+      "expected": "2027-02-01",
+      "got": null,
+      "document_excerpt": "Vender: PixelPrint Co\nInvoice Number: INV-7016\nAmount: 1500\nTxa: 270\nTotal: 1770\nCurrency: INR\nDue Dtae: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "amount",
+      "expected": 100000,
+      "got": null,
+      "document_excerpt": "Vendor: PixelPrint Co\nInvoice Number: INV-7017\nAmuont: 100000\nTax: 18000\nTotl: 118000\nCurrency: INR\nDue Dtae: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "total",
+      "expected": 118000,
+      "got": null,
+      "document_excerpt": "Vendor: PixelPrint Co\nInvoice Number: INV-7017\nAmuont: 100000\nTax: 18000\nTotl: 118000\nCurrency: INR\nDue Dtae: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "due_date",
+      "expected": "2027-02-01",
+      "got": null,
+      "document_excerpt": "Vendor: PixelPrint Co\nInvoice Number: INV-7017\nAmuont: 100000\nTax: 18000\nTotl: 118000\nCurrency: INR\nDue Dtae: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "vendor",
+      "expected": "Sunrise Supplies",
+      "got": null,
+      "document_excerpt": "Vender: Sunrise Supplies\nInvoice Number: INV-7018\nAmount: 45000\nTxa: 8100\nTotl: 53100\nCurrency: INR\nDue Date: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "tax",
+      "expected": 8100,
+      "got": null,
+      "document_excerpt": "Vender: Sunrise Supplies\nInvoice Number: INV-7018\nAmount: 45000\nTxa: 8100\nTotl: 53100\nCurrency: INR\nDue Date: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "total",
+      "expected": 53100,
+      "got": null,
+      "document_excerpt": "Vender: Sunrise Supplies\nInvoice Number: INV-7018\nAmount: 45000\nTxa: 8100\nTotl: 53100\nCurrency: INR\nDue Date: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "amount",
+      "expected": 1500,
+      "got": null,
+      "document_excerpt": "Vendor: GreenLeaf Packaging\nInvoice Number: INV-7019\nAmuont: 1500\nTax: 270\nTotl: 1770\nCurrency: INR\nDue Dtae: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "total",
+      "expected": 1770,
+      "got": null,
+      "document_excerpt": "Vendor: GreenLeaf Packaging\nInvoice Number: INV-7019\nAmuont: 1500\nTax: 270\nTotl: 1770\nCurrency: INR\nDue Dtae: 2027-02-01"
+    },
+    {
+      "category": "typo_labels",
+      "field": "due_date",
+      "expected": "2027-02-01",
+      "got": null,
+      "document_excerpt": "Vendor: GreenLeaf Packaging\nInvoice Number: INV-7019\nAmuont: 1500\nTax: 270\nTotl: 1770\nCurrency: INR\nDue Dtae: 2027-02-01"
+    }
+  ],
+  "notes": [
+    "Missing-field cases: expected None, extractor None counts correct.",
+    "Varied dates: ground truth ISO, extractor returns raw string (no date normalisation) so due_date counts wrong.",
+    "Currency 'Rs.' counts wrong against truth 'INR' (no currency normalisation), while \u20b9 amounts with Indian grouping parse fine."
+  ]
+}

@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+pydantic
+pytest
+httpx
+# Optional production backends (code falls back cleanly without them;
+# neither is exercised in the local dev environment):
+pymongo
+redis

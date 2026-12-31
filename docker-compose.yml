@@ -1,0 +1,63 @@
+# Production-shaped local stack. NOT run/verified in the dev environment
+# (no docker there). Honest wiring status:
+#   app      FastAPI; defaults still SQLite + JSON docstore on the volume.
+#   mongo    used for audit/event documents IF MONGODB_URI is set on app
+#            (uncomment below) and pymongo is installed (it is in
+#            requirements.txt). Not exercised yet.
+#   redis    used by app/cache.py IF REDIS_URL is set on app. Not exercised.
+#   postgres present for the planned migration (schema in app/db.py is
+#            PostgreSQL-ready); DATABASE_URL is NOT read by the app yet --
+#            do not claim Postgres is in use until that code lands.
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      OPSFLOW_DB: /data/opsflow.db
+      OPSFLOW_DOCSTORE: /data/opsflow_docstore.json
+      # MONGODB_URI: mongodb://mongo:27017
+      # REDIS_URL: redis://redis:6379/0
+      # DATABASE_URL: postgresql://opsflow:opsflow@postgres:5432/opsflow
+      # GEMINI_API_KEY: ""        # set via .env / secret manager, never commit
+      # OPSFLOW_USE_GEMINI: "0"
+    volumes:
+      - app-data:/data
+    depends_on:
+      - postgres
+      - mongo
+      - redis
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: opsflow
+      POSTGRES_PASSWORD: opsflow-local-only
+      POSTGRES_DB: opsflow
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db
+    ports:
+      - "27017:27017"
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  app-data:
+  postgres-data:
+  mongo-data:

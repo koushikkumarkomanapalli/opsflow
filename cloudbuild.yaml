@@ -1,0 +1,24 @@
+# Google Cloud Build: build + push image, deploy to Cloud Run.
+# NOT executed (no cloud project/budget used). Before first run:
+# set a billing budget alert, replace PROJECT_ID/REGION, and create the
+# Artifact Registry repo. See README "Deployment (not executed)".
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: [build, -t, "REGION-docker.pkg.dev/PROJECT_ID/opsflow/app:$SHORT_SHA", .]
+  - name: gcr.io/cloud-builders/docker
+    args: [push, "REGION-docker.pkg.dev/PROJECT_ID/opsflow/app:$SHORT_SHA"]
+  - name: gcr.io/google.com/cloudsdktool/cloud-sdk
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - opsflow
+      - --image=REGION-docker.pkg.dev/PROJECT_ID/opsflow/app:$SHORT_SHA
+      - --region=REGION
+      - --platform=managed
+      - --allow-unauthenticated
+      - --min-instances=0
+      - --max-instances=2
+      - --memory=512Mi
+images:
+  - "REGION-docker.pkg.dev/PROJECT_ID/opsflow/app:$SHORT_SHA"

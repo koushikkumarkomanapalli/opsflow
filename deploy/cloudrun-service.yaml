@@ -1,0 +1,41 @@
+# Cloud Run service definition (Knative). NOT applied -- no deployment
+# has been executed. Replace PROJECT_ID/REGION and the image tag.
+# Note: SQLite/docstore files on Cloud Run are ephemeral per instance;
+# a real deployment must move state to Cloud SQL (Postgres) + MongoDB
+# Atlas / Firestore before relying on persistence. This file is the
+# production-shaped starting point, not a claim of a running service.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: opsflow
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "0"
+        autoscaling.knative.dev/maxScale: "2"
+    spec:
+      containerConcurrency: 40
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT_ID/opsflow/app:latest
+          ports:
+            - containerPort: 8000
+          env:
+            - name: PORT
+              value: "8000"
+            # Secrets (GEMINI_API_KEY, MONGODB_URI, DATABASE_URL) belong
+            # in Secret Manager references, never inline values:
+            # - name: GEMINI_API_KEY
+            #   valueFrom:
+            #     secretKeyRef: {name: gemini-api-key, key: latest}
+          resources:
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          startupProbe:
+            httpGet: {path: /ready, port: 8000}
+            periodSeconds: 5
+            failureThreshold: 6
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            periodSeconds: 30

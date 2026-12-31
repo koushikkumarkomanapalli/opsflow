@@ -1,0 +1,21 @@
+{
+  "dataset": "synthetic labelled set, 60 cases (20 invoice / 20 refund / 20 vendor onboarding)",
+  "extraction_field_accuracy": 1.0,
+  "fields_correct": 300,
+  "fields_total": 300,
+  "completed_without_human_review_or_edits": 39,
+  "pct_completed_without_human": 65.0,
+  "routed_to_human_review": 21,
+  "seeded_duplicates_caught": "2/2",
+  "seeded_total_mismatches_caught": "3/3",
+  "recovery_after_killed_worker": {
+    "interrupted_mid_step": true,
+    "final_status": "completed",
+    "extract_attempts": 1,
+    "validate_attempts": 2,
+    "completed_after_resume": true
+  },
+  "estimated_cost_per_case_usd": 0.000247,
+  "cost_note": "Mock LLM token-cost estimate only; the default rule-based extractor runs locally at $0.",
+  "processing_seconds_for_60_cases": 0.344
+}
